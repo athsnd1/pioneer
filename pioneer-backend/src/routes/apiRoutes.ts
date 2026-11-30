@@ -154,7 +154,14 @@ router.get("/me", auth, (req, res) => {
 
 router.post("/logout", (req, res) => {
     
-    res.clearCookie("token");
+    const isProduction = process.env.NODE_ENV === "production";
+
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        path: "/",
+    });
 
     logger.info( "User logged out successfully");
 
