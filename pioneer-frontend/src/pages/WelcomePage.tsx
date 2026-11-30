@@ -1,11 +1,28 @@
-import { Link } from "react-router";
+import { Link, Navigate } from "react-router";
 import { Helmet } from "react-helmet-async";
 import { motion } from "motion/react";
 import { HiOutlineClipboardDocumentCheck, HiOutlineClock, HiOutlineBookOpen, HiOutlinePlayCircle, HiOutlineChartBar, HiOutlineUserGroup } from "react-icons/hi2";
 import { BsPeople } from "react-icons/bs";
+import { useEffect } from "react";
 import Footer from "../components/Footer";
+import Loading from "../components/Loading";
+import { useAuth } from "../hooks/useAuth";
 
 export default function WelcomePage() {
+  const { user, loading, checkAuth } = useAuth();
+
+  useEffect(() => {
+    checkAuth();
+  }, [checkAuth]);
+
+  if (loading) {
+    return <Loading />;
+  }
+
+  if (user) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   const features = [
     {
       icon: HiOutlineClock,

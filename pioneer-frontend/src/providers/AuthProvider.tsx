@@ -35,7 +35,10 @@ export default function AuthProvider({ children }: Props) {
                 throw new Error("Failed to authenticate user");
             }
 
-            setUser({ id: response.data?.id, email: response.data?.email })
+            setUser({
+                id: response.data.user.id,
+                email: response.data.user.email
+            });
 
             setLoading(false);
             
